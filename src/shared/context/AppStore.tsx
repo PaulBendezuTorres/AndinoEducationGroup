@@ -90,7 +90,7 @@ interface AppStoreValue {
 
 const AppStoreContext = createContext<AppStoreValue | null>(null);
 
-const STORAGE_KEY = "andino_app_state_v1";
+const STORAGE_KEY = "andino_app_state_v2";
 
 function loadStoredState() {
   try {
