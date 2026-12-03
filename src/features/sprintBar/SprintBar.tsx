@@ -47,8 +47,8 @@ export function SprintBar({ page, go }: { page: Page; go: (page: Page) => void }
         <>
           <Button
             onClick={() => {
-              simulateWhatsAppGroup();
-              go("validation");
+              const res = simulateWhatsAppGroup();
+              if (res.ok) go("validation");
             }}
           >
             + Grupo WhatsApp detectado

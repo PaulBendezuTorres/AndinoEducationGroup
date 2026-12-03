@@ -274,47 +274,71 @@ h3 {
   line-height: 1.45;
 }
 .button {
-  min-height: 38px;
+  height: 36px;
   padding: 0 14px;
-  border: 1px solid #dfe5ed;
-  border-radius: 6px;
-  background: #fff;
-  color: #26364b;
+  border: 1px solid #c2d4f8;
+  border-radius: 8px;
+  background: #edf3ff;
+  color: #102d65;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font: 13px "Inter:Semi Bold";
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.button:hover {
-  border-color: #b6c4d7;
-  background: #f8fafc;
+.button:hover:not(:disabled) {
+  border-color: #8fb0f0;
+  background: #dce8ff;
 }
 .button.primary {
   background: #063bb7;
-  color: #fff;
+  color: #ffffff;
   border-color: #063bb7;
 }
+.button.primary:hover:not(:disabled) {
+  background: #102d65;
+  border-color: #102d65;
+}
 .button.danger {
-  color: #b42318;
-  border-color: #d45045;
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+.button.danger:hover:not(:disabled) {
+  background: #b42318;
+  border-color: #b42318;
 }
 .button:disabled {
   background: #dbe3ee;
   color: #718198;
-  border-color: #dbe3ee;
+  border-color: #cbd5e1;
 }
 .badge {
   display: inline-flex;
   height: 24px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: #edf3ff;
   color: #063bb7;
   font: 11px/1.45 "Inter:Semi Bold";
   align-items: center;
+  justify-content: center;
   white-space: nowrap;
+}
+.table td .badge {
+  min-width: 100px;
+}
+.table-docs td .badge {
+  min-width: 168px;
+}
+.table td .button {
+  min-width: 116px;
+}
+.reactivation .button {
+  min-width: 172px;
 }
 .badge.green {
   color: #287c5a;
@@ -341,37 +365,49 @@ h3 {
   margin-top: 12px;
 }
 .tabs {
-  height: 42px;
-  border-bottom: 1px solid #dfe5ed;
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
 }
 .tabs button {
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: #6a7a90;
-  padding: 0;
-  font: 13px "Inter:Semi Bold";
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #c2d4f8;
+  border-radius: 8px;
+  background: #edf3ff;
+  color: #102d65;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.tabs button:hover:not(.active) {
+  background: #dce8ff;
+  border-color: #8fb0f0;
 }
 .tabs button.active {
-  color: #063bb7;
-  border-color: #1859e7;
+  background: #063bb7;
+  border-color: #063bb7;
+  color: #ffffff;
 }
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 16px;
 }
 .filters button,
 .search {
-  height: 39px;
-  border: 1px solid #dfe5ed;
-  background: #fff;
-  border-radius: 6px;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 8px;
   padding: 0 14px;
-  display: flex;
+  display: inline-flex;
   gap: 8px;
   align-items: center;
   color: #6a7a90;
@@ -381,8 +417,14 @@ h3 {
   width: 310px;
 }
 .filters button {
-  color: #26364b;
-  font-family: "Inter:Semi Bold";
+  background: #edf3ff;
+  border-color: #c2d4f8;
+  color: #102d65;
+  font-weight: 600;
+}
+.filters button:hover {
+  background: #dce8ff;
+  border-color: #8fb0f0;
 }
 .table-card {
   padding: 0;
@@ -440,11 +482,22 @@ td small {
   gap: 10px;
 }
 .pager button {
-  width: 33px;
-  height: 38px;
-  border: 1px solid #dfe5ed;
-  border-radius: 6px;
-  background: white;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #c2d4f8;
+  border-radius: 8px;
+  background: #edf3ff;
+  color: #102d65;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pager button:hover:not(:disabled) {
+  background: #dce8ff;
+  border-color: #8fb0f0;
 }
 .pager b {
   width: 24px;
@@ -1133,7 +1186,6 @@ dd {
 }
 .login-access form > .button {
   width: 100%;
-  height: 44px;
 }
 .security {
   display: flex;
@@ -1388,11 +1440,6 @@ dd {
   font-weight: 600;
   color: #26364b;
 }
-.button {
-  font-size: 13px;
-  font-weight: 600;
-  height: 36px;
-}
 .table {
   font-size: 13px;
   color: #26364b;
@@ -1422,14 +1469,6 @@ dd {
 .card {
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-}
-.button {
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  white-space: nowrap;
 }
 .head-action {
   display: flex;
@@ -1687,45 +1726,19 @@ dd {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  height: 36px;
+  padding: 0 14px;
   margin-bottom: 10px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c2d4f8;
   border-radius: 8px;
-  background: #ffffff;
-  color: #26364b;
+  background: #edf3ff;
+  color: #102d65;
   font-size: 13px;
   font-weight: 600;
 }
 .back-link:hover {
-  background: #f4f7fb;
-}
-.button {
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #26364b;
-  font-size: 13px;
-  font-weight: 600;
-}
-.button:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #94a3b8;
-}
-.button.primary {
-  background: #2b5bf5;
-  border-color: #2b5bf5;
-  color: #ffffff;
-}
-.button.primary:hover:not(:disabled) {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-}
-.button.danger {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #ffffff;
+  background: #dce8ff;
+  border-color: #8fb0f0;
 }
 .field span {
   font-size: 13px;
@@ -1741,26 +1754,6 @@ dd {
   padding: 0 12px;
   color: #26364b;
   background: #ffffff;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.tabs button {
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #64748b;
-  font-size: 13px;
-  font-weight: 600;
-}
-.tabs button.active {
-  background: #eef2ff;
-  border-color: #2b5bf5;
-  color: #2b5bf5;
 }
 .reactivation h3,
 .row-item strong {

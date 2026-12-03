@@ -51,7 +51,11 @@ interface AppStoreValue {
   toast: { text: string; tone: "ok" | "warn" | "err" } | null;
   clearToast: () => void;
   // Sprint 1
-  simulateWhatsAppGroup: (custom?: { name?: string; phone?: string; whatsappGroup?: string }) => void;
+  simulateWhatsAppGroup: (custom?: {
+    name?: string;
+    phone?: string;
+    whatsappGroup?: string;
+  }) => { ok: boolean; error?: string };
   simulateRandomStudent: () => void;
   confirmAndActivateStudent: (
     id: string,
@@ -162,11 +166,15 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     };
   };
 
-  const simulateWhatsAppGroup = (custom?: {
-    name?: string;
-    phone?: string;
-    whatsappGroup?: string;
-  }) => {
+  const normalizePhone = (value: string) => value.replace(/\D/g, "");
+  const normalizeText = (value: string) => value.trim().toLowerCase();
+
+  const simulateWhatsAppGroup: AppStoreValue["simulateWhatsAppGroup"] = (custom) => {
+    if (role === "Personal") {
+      const msg = "El rol Personal no puede registrar nuevos estudiantes.";
+      notify(msg, "err");
+      return { ok: false, error: msg };
+    }
     const idx = students.length + 1;
     const names = [
       "Diego Salazar",
@@ -186,6 +194,21 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         "$1 $2 $3",
       );
     const whatsappGroup = custom?.whatsappGroup?.trim() || `Andino | ${name}`;
+
+    const cleanPhone = normalizePhone(phone);
+    const cleanGroup = normalizeText(whatsappGroup);
+    const duplicate = students.find(
+      (s) =>
+        s.status !== "Inactivo" &&
+        ((cleanPhone && normalizePhone(s.phone) === cleanPhone) ||
+          (cleanGroup && normalizeText(s.whatsappGroup) === cleanGroup)),
+    );
+    if (duplicate) {
+      const msg = `Registro duplicado: ${duplicate.name} (${duplicate.status}) ya está registrado con ese teléfono o grupo de WhatsApp.`;
+      notify(msg, "err");
+      return { ok: false, error: msg };
+    }
+
     const ts = nowFormatted();
     const newStudent: Student = {
       id: `est-${Date.now()}`,
@@ -227,6 +250,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       ...prev,
     ]);
     notify(`Grupo detectado: ${name} registrado como Pendiente.`, "ok");
+    return { ok: true };
   };
 
   const simulateRandomStudent = () => {
@@ -305,17 +329,20 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       notify("Tu rol Personal no tiene permiso para activar estudiantes.", "err");
       return { ok: false, error: "Sin permisos suficientes." };
     }
-    const cleanPhone = payload.phone.trim();
-    const cleanEmail = payload.email.trim().toLowerCase();
+    const cleanPhone = normalizePhone(payload.phone);
+    const cleanEmail = normalizeText(payload.email);
+    const currentStudent = students.find((s) => s.id === id);
+    const cleanGroup = normalizeText(currentStudent?.whatsappGroup ?? "");
     const duplicate = students.find(
       (s) =>
         s.id !== id &&
         s.status === "Activo" &&
-        ((cleanPhone && s.phone.trim() === cleanPhone) ||
-          (cleanEmail && s.email.trim().toLowerCase() === cleanEmail)),
+        ((cleanPhone && normalizePhone(s.phone) === cleanPhone) ||
+          (cleanEmail && normalizeText(s.email) === cleanEmail) ||
+          (cleanGroup && normalizeText(s.whatsappGroup) === cleanGroup)),
     );
     if (duplicate) {
-      const msg = `Registro duplicado: ya existe un estudiante activo (${duplicate.name}) con ese teléfono o correo.`;
+      const msg = `Registro duplicado: ya existe un estudiante activo (${duplicate.name}) con ese teléfono, correo o grupo.`;
       notify(msg, "err");
       return { ok: false, error: msg };
     }
@@ -684,6 +711,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
     if (authorizeDoc && alert.documentId) {
       const student = students.find((s) => s.id === alert.studentId);
+      if (!student?.driveFolder.trim()) {
+        notify("No se puede almacenar en Drive porque el estudiante no tiene carpeta vinculada.", "err");
+        return;
+      }
       setDocuments((prev) =>
         prev.map((d) =>
           d.id === alert.documentId
@@ -691,7 +722,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
                 ...d,
                 status: "Almacenado",
                 validationType: "Validación humana",
-                drivePath: `${student?.driveFolder || "Andino Drive"} / ${d.category} / ${d.fileName}`,
+                drivePath: `${student.driveFolder} / ${d.category} / ${d.fileName}`,
                 updatedAt: ts,
               }
             : d,
